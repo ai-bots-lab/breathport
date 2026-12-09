@@ -18,6 +18,8 @@
   --inhale: #ff9f0a;       /* Theme.inhale, 들이쉰 공기 */
   --exhale: #0a84ff;       /* Theme.exhale, 내쉰 공기 */
   --exhale-soft: #5eb0ff;  /* Theme.exhaleSoft */
+  --exhale-deep: #0060df;  /* 흰 글자를 올릴 때 쓰는 진한 exhale */
+  --exhale-deeper: #0052c2;
   --streak: #aac8ff;       /* Theme.streak */
   --warmth: #ff8fa3;       /* Theme.warmth */
   --paper: #f3ede2;        /* Theme.paper */
@@ -284,6 +286,10 @@ summary:focus-visible {
   background: linear-gradient(135deg, var(--envelope-top), var(--envelope-bottom));
 }
 
+.card.envelope .eyebrow {
+  color: var(--body);
+}
+
 /* 바람 편지 종이예요. */
 .paper {
   margin: 16px 0;
@@ -503,14 +509,14 @@ summary:focus-visible {
   margin: 4px 0 10px;
   padding: 12px 20px;
   border-radius: 14px;
-  background: var(--exhale);
+  background: var(--exhale-deep);
   color: #ffffff;
   font-weight: 600;
   text-decoration: none;
 }
 
 .button:hover {
-  background: #2b95ff;
+  background: var(--exhale-deeper);
 }
 
 /* 자주 묻는 질문 */
@@ -750,8 +756,13 @@ tbody th {
   }
 }
 
-/* 표 안의 긴 서버 주소는 아무 데서나 줄을 바꿔요. */
+/* 표 안의 긴 서버 주소는 점과 붙임표 뒤(wbr)에서만 줄을 바꿔요. */
 .host {
-  overflow-wrap: anywhere;
-  word-break: break-all;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* "5-1" 같은 짧은 항목 번호 링크는 붙임표에서 줄을 바꾸지 않아요. */
+.ref {
+  white-space: nowrap;
 }
